@@ -242,6 +242,7 @@ function updateArrow(){
   if (arrow.x > eb.x && arrow.x < eb.x + eb.w && arrow.y > eb.y && arrow.y < eb.y + eb.h){
     arrow = null;
     ready = false;
+    console.log("Collision detected!");
     openModal();
     return;
   }
@@ -451,6 +452,7 @@ function openModal(){
   modalOpen = true;
   modalOverlay.hidden = false;
   modalOverlay.style.display = 'flex';
+  modalOverlay.style.setProperty('display','flex','important');
   positionNoButtonCenter();
 }
 
