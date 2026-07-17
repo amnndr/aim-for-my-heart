@@ -198,3 +198,7 @@ canvas{
 @media (prefers-reduced-motion: reduce){
   .modal-overlay, .modal-box{ animation: none; }
 }
+
+#modalOverlay, #celebrateOverlay {
+  z-index: 2000 !important;
+}
