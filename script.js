@@ -515,8 +515,13 @@ noBtn.addEventListener('click', e => {
 });
 
 yesBtn.addEventListener('click', () => {
-  closeModal();
+   modalOverlay.hidden = true;
+   modalOverlay.style.display = 'none';
+   
+   closeModal();
   celebrateOverlay.hidden = false;
+  celebrateOverlay.style.display = 'flex';
+  celebrateOverlay.style.setProperty('display', 'flex', 'important');
   spawnBurst();
 });
 
