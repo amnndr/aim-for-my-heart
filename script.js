@@ -457,8 +457,8 @@ function openModal(){
 function closeModal(){
   modalOpen = false;
   modalOverlay.hidden = true;
-  envelope.hit = false;
   modalOverlay.style.display = 'none';
+  envelope.hit = false;
   ready = true;
 }
 
