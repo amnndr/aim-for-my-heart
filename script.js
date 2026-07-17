@@ -403,6 +403,8 @@ window.addEventListener('mousemove', e => {
 });
 
 window.addEventListener('mousedown', e => {
+  if (e.target.closest('.modal-box')) return;
+   
   if (modalOpen || !celebrateOverlay.hidden || !ready || arrow) return;
   bow.drawing = true;
   bow.pull = 0;
@@ -423,6 +425,8 @@ window.addEventListener('touchmove', e => {
 }, { passive: true });
 
 window.addEventListener('touchstart', e => {
+  if (e.target.closest('.modal-box')) return;
+   
   if (modalOpen || !celebrateOverlay.hidden || !ready || arrow) return;
   const t = e.touches[0];
   if (t){ mouse.x = t.clientX; mouse.y = t.clientY; }
@@ -512,7 +516,8 @@ yesBtn.addEventListener('click', () => {
   spawnBurst();
 });
 
-closeCelebrate.addEventListener('click', () => {
+closeCelebrate.addEventListener('click', (e) => {
+  e.stopPropagation();
   celebrateOverlay.hidden = true;
   modalOpen = false;
   // reset for another round
