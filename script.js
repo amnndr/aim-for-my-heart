@@ -403,7 +403,7 @@ window.addEventListener('mousemove', e => {
 });
 
 window.addEventListener('mousedown', e => {
-  if (modalOpen || !ready || arrow) return;
+  if (modalOpen || !celebrateOverlay.hidden || !ready || arrow) return;
   bow.drawing = true;
   bow.pull = 0;
 });
@@ -423,7 +423,7 @@ window.addEventListener('touchmove', e => {
 }, { passive: true });
 
 window.addEventListener('touchstart', e => {
-  if (modalOpen || !ready || arrow) return;
+  if (modalOpen || !celebrateOverlay.hidden || !ready || arrow) return;
   const t = e.touches[0];
   if (t){ mouse.x = t.clientX; mouse.y = t.clientY; }
   bow.drawing = true;
@@ -514,9 +514,11 @@ yesBtn.addEventListener('click', () => {
 
 closeCelebrate.addEventListener('click', () => {
   celebrateOverlay.hidden = true;
+  modalOpen = false;
   // reset for another round
   arrow = null;
   ready = true;
+  envelope.hit = false;
   missCounter.textContent = misses > 0 ? `misses: ${misses}` : '';
 });
 
