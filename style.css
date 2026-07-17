@@ -94,7 +94,7 @@ canvas{
   inset: 0;
   z-index: 1000;
   background: rgba(74, 14, 40, 0.45);
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
