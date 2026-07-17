@@ -450,6 +450,7 @@ function openModal(){
   envelope.hit = true;
   modalOpen = true;
   modalOverlay.hidden = false;
+  modalOverlay.style.display = 'flex';
   positionNoButtonCenter();
 }
 
@@ -457,6 +458,7 @@ function closeModal(){
   modalOpen = false;
   modalOverlay.hidden = true;
   envelope.hit = false;
+  modalOverlay.style.display = 'none';
   ready = true;
 }
 
