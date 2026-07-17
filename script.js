@@ -521,6 +521,9 @@ yesBtn.addEventListener('click', () => {
 closeCelebrate.addEventListener('click', (e) => {
   e.stopPropagation();
   celebrateOverlay.hidden = true;
+  celebrateOverlay.style.display = 'none';
+  modalOverlay.hidden = true;
+  modalOverlay.style.display = 'none';
   modalOpen = false;
   // reset for another round
   arrow = null;
