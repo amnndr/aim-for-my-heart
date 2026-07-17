@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim For My Heart 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ambient romantic backdrop: soft gradient + floating hearts -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- pixel-art game layer: bow, arrow, envelope -->
+  <canvas id="gameCanvas"></canvas>
+
+  <header class="hud">
+    <h1 class="pixel-title">aim for my heart</h1>
+    <p class="hint">click &amp; hold to draw the bow &middot; aim with your mouse &middot; let go to fire</p>
+  </header>
+
+  <div class="misses" id="missCounter" aria-live="polite"></div>
+
+  <!-- the modal, hidden until the envelope is struck -->
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-box" id="modalBox">
+      <div class="modal-seal">💌</div>
+      <h2 class="pixel-title modal-title">happy 1 month</h2>
+      <p class="modal-script">you're stuck with me... will you be my valentine?</p>
+      <div class="modal-actions" id="modalActions">
+        <button id="yesBtn" class="pixel-btn yes-btn">YES</button>
+        <button id="noBtn" class="pixel-btn no-btn">no</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- celebratory screen after YES -->
+  <div id="celebrateOverlay" class="modal-overlay" hidden>
+    <div class="modal-box celebrate-box">
+      <h2 class="pixel-title modal-title">yay!! 💕</h2>
+      <p class="modal-script">best. answer. ever.</p>
+      <button id="closeCelebrate" class="pixel-btn yes-btn">close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
